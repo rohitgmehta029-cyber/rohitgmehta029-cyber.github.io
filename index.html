@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Mehta · Backend Engineer</title>
+<meta name="description" content="Rohit Mehta, backend engineer working on payments and event-driven systems in Go and Python.">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2f81f7; --green:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  header { padding:72px 0 40px; border-bottom:1px solid var(--line);
+    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:40px 40px; background-position:-1px -1px; }
+  header .wrap { border-left:6px solid var(--accent); padding-left:24px; }
+  h1 { font-size:48px; line-height:1.1; margin:0 0 8px; }
+  .role { font-size:22px; color:var(--muted); margin:0 0 20px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { font:14px/1 SFMono-Regular, Consolas, Menlo, monospace; padding:8px 14px; border-radius:999px; background:rgba(31,111,235,.18); }
+  .links { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:9px 16px; border:1px solid var(--line); border-radius:8px; color:var(--text); background:var(--panel); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); }
+  section { padding:48px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:26px; margin:0 0 20px; }
+  .lead { font-size:18px; color:#c9d1d9; max-width:720px; }
+  .project { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:28px; }
+  .project img { display:block; width:100%; border-bottom:1px solid var(--line); background:#0d1117; }
+  .project .body { padding:20px 24px 24px; }
+  .project h3 { margin:0 0 6px; font-size:22px; }
+  .project p { margin:0 0 14px; color:#c9d1d9; }
+  .project ul { margin:0 0 18px; padding-left:20px; color:#c9d1d9; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .tags span { font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:2px 8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .job { margin-bottom:20px; }
+  .job h3 { margin:0; font-size:18px; }
+  .job .when { color:var(--muted); font-size:14px; }
+  footer { padding:32px 0 48px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Rohit Mehta</h1>
+    <p class="role">Backend Engineer · Payments and event-driven systems</p>
+    <ul class="chips"><li>Go</li><li>Python</li><li>Kafka</li><li>Temporal</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>Kubernetes</li></ul>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/rohitgmehta029-cyber">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mehta-rohit">LinkedIn</a>
+      <a class="btn" href="#projects">Projects</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lead">I'm a backend engineer in fintech, about two years in. I build services that move money and have to be right the first time: idempotent APIs, webhook processing, event-driven pipelines and long-running workflows that survive retries and partial failures.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <img src="https://raw.githubusercontent.com/rohitgmehta029-cyber/go-payments-service/main/docs/demo.gif" alt="Terminal demo of the payments service: idempotent create, replay, duplicate webhook ignored, payment succeeded" loading="lazy">
+      <div class="body">
+        <h3>go-payments-service</h3>
+        <p>A small, production-minded payments service that handles the parts that usually break: duplicate requests, duplicate or out-of-order webhooks, and events lost when a partner is down.</p>
+        <ul>
+          <li>Idempotency keys: retries replay the stored response, a reused key with a different body is rejected.</li>
+          <li>HMAC-signed webhooks with a replay window, deduplicated inside the same transaction as the state change.</li>
+          <li>Transactional outbox with exponential backoff, jitter and a dead-letter state.</li>
+        </ul>
+        <div class="tags"><span>Go</span><span>stdlib only</span><span>state machine</span><span>outbox</span><span>CI</span><span>Docker</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/rohitgmehta029-cyber/go-payments-service">Code</a>
+          <a class="btn" href="https://go-payments-service.onrender.com">Live demo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <img src="https://raw.githubusercontent.com/rohitgmehta029-cyber/event-nudge-orchestrator/main/docs/demo.gif" alt="Terminal demo of the nudge orchestrator: tests, a full workflow run with retries and quiet hours, and the planning API" loading="lazy">
+      <div class="body">
+        <h3>event-nudge-orchestrator</h3>
+        <p>Event-driven reminders that stop the moment they're no longer needed. A Kafka event starts a Temporal workflow that nudges a user over WhatsApp, email, SMS or an AI phone call until they finish the step.</p>
+        <ul>
+          <li>Quiet hours in the user's time zone, retry caps with backoff, channel fallback and priority.</li>
+          <li>Bring your own accounts: Interakt, SendGrid, Twilio and any AI calling provider, switched on with environment variables.</li>
+          <li>Full workflow tested with Temporal's in-memory test suite.</li>
+        </ul>
+        <div class="tags"><span>Go</span><span>Temporal</span><span>Kafka</span><span>docker compose</span><span>CI</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/rohitgmehta029-cyber/event-nudge-orchestrator">Code</a>
+          <a class="btn" href="https://event-nudge-orchestrator.onrender.com">Live demo</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What I work on</h2>
+    <div class="grid">
+      <div class="card"><h3>Payments platform</h3><p>Payment flows, provider webhooks and reconciliation where every request must be safe to retry.</p></div>
+      <div class="card"><h3>Event-driven pipelines</h3><p>Kafka consumers and producers with at-least-once delivery and idempotent handling.</p></div>
+      <div class="card"><h3>Workflow orchestration</h3><p>Temporal workflows for multi-step, multi-channel customer journeys with retries and cancellation.</p></div>
+      <div class="card"><h3>APIs and data</h3><p>Python and Go services, PostgreSQL, Redis caching, scheduled jobs and containerised deploys.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="job"><h3>Backend Software Engineer, education fintech</h3><div class="when">Jul 2025 to present</div></div>
+    <div class="job"><h3>Software Engineering Intern, education fintech</h3><div class="when">Jan 2025 to Jul 2025</div></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Built and hosted on GitHub Pages. Code on <a href="https://github.com/rohitgmehta029-cyber">GitHub</a>.</div></footer>
+</body>
+</html>
