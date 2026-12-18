@@ -70,9 +70,9 @@
     <h2>Projects</h2>
 
     <article class="project">
-      <img src="https://raw.githubusercontent.com/rohitgmehta029-cyber/go-payments-service/main/docs/demo.gif" alt="Terminal demo of the payments service: idempotent create, replay, duplicate webhook ignored, payment succeeded" loading="lazy">
+      <img src="https://raw.githubusercontent.com/rohitgmehta029-cyber/txn-guard/main/docs/demo.gif" alt="Terminal demo of the payments service: idempotent create, replay, duplicate webhook ignored, payment succeeded" loading="lazy">
       <div class="body">
-        <h3>go-payments-service</h3>
+        <h3>txn-guard</h3>
         <p>A small, production-minded payments service that handles the parts that usually break: duplicate requests, duplicate or out-of-order webhooks, and events lost when a partner is down.</p>
         <ul>
           <li>Idempotency keys: retries replay the stored response, a reused key with a different body is rejected.</li>
@@ -81,17 +81,17 @@
         </ul>
         <div class="tags"><span>Go</span><span>stdlib only</span><span>state machine</span><span>outbox</span><span>CI</span><span>Docker</span></div>
         <div class="links">
-          <a class="btn primary" href="https://github.com/rohitgmehta029-cyber/go-payments-service">Code</a>
-          <a class="btn" href="https://go-payments-service.onrender.com">Live demo</a>
+          <a class="btn primary" href="https://github.com/rohitgmehta029-cyber/txn-guard">Code</a>
+          <a class="btn" href="https://txn-guard.onrender.com">Live demo</a>
         </div>
       </div>
     </article>
 
     <article class="project">
-      <img src="https://raw.githubusercontent.com/rohitgmehta029-cyber/event-nudge-orchestrator/main/docs/demo.gif" alt="Terminal demo of the nudge orchestrator: tests, a full workflow run with retries and quiet hours, and the planning API" loading="lazy">
+      <img src="https://raw.githubusercontent.com/rohitgmehta029-cyber/reachflow/main/docs/demo.gif" alt="Terminal demo of reachflow: tests, a full workflow run with retries and quiet hours, and the planning API" loading="lazy">
       <div class="body">
-        <h3>event-nudge-orchestrator</h3>
-        <p>Event-driven reminders that stop the moment they're no longer needed. A Kafka event starts a Temporal workflow that nudges a user over WhatsApp, email, SMS or an AI phone call until they finish the step.</p>
+        <h3>reachflow</h3>
+        <p>Event-driven reminders that stop the moment they're no longer needed. A Kafka event starts a Temporal workflow that sends a user reminders over email, SMS, WhatsApp or a voice call until they finish the task.</p>
         <ul>
           <li>Quiet hours in the user's time zone, retry caps with backoff, channel fallback and priority.</li>
           <li>Bring your own accounts: Interakt, SendGrid, Twilio and any AI calling provider, switched on with environment variables.</li>
@@ -99,8 +99,8 @@
         </ul>
         <div class="tags"><span>Go</span><span>Temporal</span><span>Kafka</span><span>docker compose</span><span>CI</span></div>
         <div class="links">
-          <a class="btn primary" href="https://github.com/rohitgmehta029-cyber/event-nudge-orchestrator">Code</a>
-          <a class="btn" href="https://event-nudge-orchestrator.onrender.com">Live demo</a>
+          <a class="btn primary" href="https://github.com/rohitgmehta029-cyber/reachflow">Code</a>
+          <a class="btn" href="https://reachflow-zg86.onrender.com">Live demo</a>
         </div>
       </div>
     </article>
@@ -113,7 +113,7 @@
     <div class="grid">
       <div class="card"><h3>Payments platform</h3><p>Payment flows, provider webhooks and reconciliation where every request must be safe to retry.</p></div>
       <div class="card"><h3>Event-driven pipelines</h3><p>Kafka consumers and producers with at-least-once delivery and idempotent handling.</p></div>
-      <div class="card"><h3>Workflow orchestration</h3><p>Temporal workflows for multi-step, multi-channel customer journeys with retries and cancellation.</p></div>
+      <div class="card"><h3>Workflow orchestration</h3><p>Temporal workflows for multi-step, multi-channel processes with retries and cancellation.</p></div>
       <div class="card"><h3>APIs and data</h3><p>Python and Go services, PostgreSQL, Redis caching, scheduled jobs and containerised deploys.</p></div>
     </div>
   </div>
